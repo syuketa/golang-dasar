@@ -4,6 +4,7 @@ import "fmt"
 
 func main() {
 	bab01Pengenalan()
+	bab02StrukturDasar()
 	bab03TipeData()
 }
 
@@ -52,4 +53,24 @@ dengan banyak baris.`
 	var x int = 10
 	var y float64 = float64(x)
 	fmt.Printf("Konversi: x=%d (int) -> y=%.1f (float64)\n", x, y)
+}
+
+
+// Bab #2: Struktur Dasar Program Golang
+func bab02StrukturDasar() {
+	fmt.Println("\n=== Bab 2: Struktur Dasar Program ===")
+
+	// Komentar satu baris
+	/*
+		Komentar
+		banyak baris
+	*/
+
+	// Print tanpa newline, dengan newline, dan terformat
+	fmt.Print("Print tanpa baris baru. ")
+	fmt.Println("Println menambah baris baru.")
+	fmt.Printf("Printf terformat: %s berumur %d tahun\n", "Budi", 17)
+
+	// Beberapa argumen pada Println dipisah spasi
+	fmt.Println("Belajar", "Golang", "Dasar")
 }
