@@ -13,6 +13,7 @@ func main() {
 	bab08Function()
 	bab09Pointer()
 	bab10ArraySliceMap()
+	bab11Struct()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -375,4 +376,68 @@ func bab10ArraySliceMap() {
 	} else {
 		fmt.Println("Tidak ditemukan")
 	}
+}
+
+
+
+
+
+// Bab #11: Struct
+type Mahasiswa struct {
+	Nama  string
+	Umur  int
+	Aktif bool
+}
+
+type Alamat struct {
+	Kota  string
+	Jalan string
+}
+
+// Struct bersarang (nested struct)
+type MahasiswaAlamat struct {
+	Nama   string
+	Umur   int
+	Alamat Alamat
+}
+
+// Pointer ke struct agar nilai aslinya bisa diubah
+func ubahUmur(m *Mahasiswa) {
+	m.Umur = 25
+}
+
+func bab11Struct() {
+	fmt.Println("\n=== Bab 11: Struct ===")
+
+	// Mengisi field satu per satu
+	var mhs1 Mahasiswa
+	mhs1.Nama = "Budi"
+	mhs1.Umur = 20
+	mhs1.Aktif = true
+	fmt.Println(mhs1)
+
+	// Inisialisasi langsung dengan nama field
+	mhs2 := Mahasiswa{
+		Nama:  "Ani",
+		Umur:  22,
+		Aktif: false,
+	}
+	fmt.Println("Nama:", mhs2.Nama)
+	fmt.Println("Umur:", mhs2.Umur)
+
+	// Struct bersarang
+	mhs3 := MahasiswaAlamat{
+		Nama: "Citra",
+		Umur: 21,
+		Alamat: Alamat{
+			Kota:  "Bandung",
+			Jalan: "Jl. Merdeka",
+		},
+	}
+	fmt.Println(mhs3.Alamat.Kota) // Output: Bandung
+
+	// Struct dan pointer
+	m := Mahasiswa{Nama: "Doni", Umur: 20}
+	ubahUmur(&m)
+	fmt.Println(m.Umur) // Output: 25
 }
