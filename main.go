@@ -11,6 +11,7 @@ func main() {
 	bab06Operator()
 	bab07ControlFlow()
 	bab08Function()
+	bab09Pointer()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -280,4 +281,44 @@ func bab08Function() {
 		fmt.Println("Hai", nama)
 	}
 	f("Golang")
+}
+
+
+
+
+
+// Bab #9: Pointer
+func ubahTanpaPointer(x int) {
+	x = 100 // hanya mengubah salinan
+}
+
+func ubahDenganPointer(x *int) {
+	*x = 100 // mengubah nilai asli lewat alamat memori
+}
+
+func bab09Pointer() {
+	fmt.Println("\n=== Bab 9: Pointer ===")
+
+	// Alamat (&) dan nilai (*) pointer
+	var angka int = 10
+	var ptr *int = &angka
+
+	fmt.Println("Nilai angka:", angka)
+	fmt.Println("Alamat angka:", &angka)
+	fmt.Println("Pointer ptr:", ptr)
+	fmt.Println("Nilai melalui pointer:", *ptr)
+
+	// Tanpa pointer: nilai tidak berubah
+	a := 10
+	ubahTanpaPointer(a)
+	fmt.Println("Tanpa pointer:", a) // Tetap 10
+
+	// Dengan pointer: nilai berubah
+	ubahDenganPointer(&a)
+	fmt.Println("Dengan pointer:", a) // Jadi 100
+
+	// Membuat pointer dengan new
+	angkaBaru := new(int)
+	*angkaBaru = 50
+	fmt.Println("Pointer new:", *angkaBaru) // Output: 50
 }
