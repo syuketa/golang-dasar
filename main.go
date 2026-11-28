@@ -12,6 +12,7 @@ func main() {
 	bab07ControlFlow()
 	bab08Function()
 	bab09Pointer()
+	bab10ArraySliceMap()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -321,4 +322,57 @@ func bab09Pointer() {
 	angkaBaru := new(int)
 	*angkaBaru = 50
 	fmt.Println("Pointer new:", *angkaBaru) // Output: 50
+}
+
+
+
+
+
+
+
+
+// Bab #10: Array, Slice, dan Map
+func bab10ArraySliceMap() {
+	fmt.Println("\n=== Bab 10: Array, Slice, dan Map ===")
+
+	// Array: ukuran tetap, diisi per indeks
+	var angka [3]int
+	angka[0] = 10
+	angka[1] = 20
+	angka[2] = 30
+	fmt.Println("Array (var):", angka)
+
+	// Array dengan nilai langsung
+	angkaLiteral := [3]int{10, 20, 30}
+	fmt.Println(angkaLiteral[1]) // Output: 20
+
+	// Slice: ukuran dinamis
+	angkaSlice := []int{10, 20, 30}
+	fmt.Println(angkaSlice[0]) // Output: 10
+	angkaSlice = append(angkaSlice, 40)
+	fmt.Println(angkaSlice) // [10 20 30 40]
+
+	// Slicing dari array
+	arr := [5]int{1, 2, 3, 4, 5}
+	potongan := arr[1:4] // Ambil elemen ke-1 sampai sebelum ke-4
+	fmt.Println(potongan) // [2 3 4]
+
+	// Map: pasangan key-value
+	nilai := map[string]int{
+		"Andi": 90,
+		"Budi": 85,
+	}
+	fmt.Println(nilai["Andi"]) // Output: 90
+
+	nilai["Citra"] = 88
+	delete(nilai, "Budi")
+	fmt.Println("Map:", nilai)
+
+	// Cek apakah key ada
+	val, ok := nilai["Dina"]
+	if ok {
+		fmt.Println("Ada:", val)
+	} else {
+		fmt.Println("Tidak ditemukan")
+	}
 }
