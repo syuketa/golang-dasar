@@ -8,6 +8,7 @@ func main() {
 	bab03TipeData()
 	bab04Variabel()
 	bab05Konstanta()
+	bab06Operator()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -135,4 +136,31 @@ func bab05Konstanta() {
 		C        // 2
 	)
 	fmt.Println("iota:", A, B, C)
+}
+
+
+
+
+// Bab #6: Operator
+func bab06Operator() {
+	fmt.Println("\n=== Bab 6: Operator ===")
+
+	// Operator aritmatika
+	a := 10
+	b := 3
+	fmt.Println("a + b =", a+b) // Output: 13
+	fmt.Println("a % b =", a%b) // Output: 1
+
+	// Operator perbandingan
+	x := 5
+	y := 7
+	fmt.Println("x < y  =", x < y)   // true
+	fmt.Println("x == y =", x == y)  // false
+
+	// Operator logika
+	benar := true
+	salah := false
+	fmt.Println("benar && salah =", benar && salah) // false
+	fmt.Println("benar || salah =", benar || salah) // true
+	fmt.Println("!benar =", !benar)                 // false
 }
