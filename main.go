@@ -15,6 +15,7 @@ func main() {
 	bab10ArraySliceMap()
 	bab11Struct()
 	bab12Method()
+	bab13Interface()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -487,4 +488,58 @@ func bab12Method() {
 
 	mhs2.UbahNama("Santi")
 	fmt.Println("Pointer receiver:", mhs2.Nama) // Output: Santi
+}
+
+
+
+
+
+
+
+
+
+// Bab #13: Interface
+type BisaBerjalan interface {
+	Jalan()
+}
+
+type Manusia struct {
+	Nama string
+}
+
+type Robot struct {
+	Kode string
+}
+
+func (m Manusia) Jalan() {
+	fmt.Println(m.Nama, "sedang berjalan")
+}
+
+func (r Robot) Jalan() {
+	fmt.Println("Robot", r.Kode, "berjalan otomatis")
+}
+
+// Menerima tipe apa pun yang mengimplementasikan BisaBerjalan
+func Gerakkan(b BisaBerjalan) {
+	b.Jalan()
+}
+
+// interface{} (empty interface) bisa menampung tipe data apa saja
+func CetakData(data interface{}) {
+	fmt.Println(data)
+}
+
+func bab13Interface() {
+	fmt.Println("\n=== Bab 13: Interface ===")
+
+	m := Manusia{Nama: "Andi"}
+	r := Robot{Kode: "RX-01"}
+
+	Gerakkan(m)
+	Gerakkan(r)
+
+	// Empty interface menerima berbagai tipe
+	CetakData("Belajar Golang")
+	CetakData(2026)
+	CetakData(true)
 }
