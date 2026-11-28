@@ -7,6 +7,7 @@ func main() {
 	bab02StrukturDasar()
 	bab03TipeData()
 	bab04Variabel()
+	bab05Konstanta()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -103,4 +104,35 @@ func bab04Variabel() {
 	fmt.Println("Jumlah:", jumlah)
 
 	fmt.Println("Versi:", versi)
+}
+
+
+// Bab #5: Konstanta
+func bab05Konstanta() {
+	fmt.Println("\n=== Bab 5: Konstanta ===")
+
+	const phi = 3.14
+	const aplikasi = "Belajar Golang"
+	fmt.Println("Phi:", phi)
+	fmt.Println("Aplikasi:", aplikasi)
+
+	const angka = 10 // Tipe akan disesuaikan saat digunakan
+	const umur int = 25
+	var desimal float64 = angka // angka dipakai sebagai float64
+	fmt.Println("Angka:", angka, "| sebagai float64:", desimal)
+	fmt.Println("Umur:", umur)
+
+	const (
+		satu = 1
+		dua  = 2
+		tiga = 3
+	)
+	fmt.Println("Grup:", satu, dua, tiga)
+
+	const (
+		A = iota // 0
+		B        // 1
+		C        // 2
+	)
+	fmt.Println("iota:", A, B, C)
 }
