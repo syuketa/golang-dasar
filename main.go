@@ -14,6 +14,7 @@ func main() {
 	bab09Pointer()
 	bab10ArraySliceMap()
 	bab11Struct()
+	bab12Method()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -440,4 +441,50 @@ func bab11Struct() {
 	m := Mahasiswa{Nama: "Doni", Umur: 20}
 	ubahUmur(&m)
 	fmt.Println(m.Umur) // Output: 25
+}
+
+
+
+
+
+
+// Bab #12: Method
+// Bentuk umum: func (r ReceiverType) namaMethod() { ... }
+// Tipe Mahasiswa sudah dideklarasikan pada bab #11.
+
+func (m Mahasiswa) Perkenalan() {
+	fmt.Printf("Halo, nama saya %s dan umur saya %d\n", m.Nama, m.Umur)
+}
+
+func (m Mahasiswa) TahunLahir(tahunSekarang int) int {
+	return tahunSekarang - m.Umur
+}
+
+// Value receiver: yang diubah hanya salinan, nilai asli tidak berubah
+func (m Mahasiswa) UbahNamaBaru(nama string) {
+	m.Nama = nama
+}
+
+// Pointer receiver: mengubah nilai asli
+func (m *Mahasiswa) UbahNama(nama string) {
+	m.Nama = nama
+}
+
+func bab12Method() {
+	fmt.Println("\n=== Bab 12: Method ===")
+
+	// Memanggil method
+	mhs := Mahasiswa{Nama: "Adit", Umur: 21}
+	mhs.Perkenalan()
+
+	// Method dengan parameter dan return value
+	fmt.Println("Tahun lahir:", mhs.TahunLahir(2026))
+
+	// Value receiver vs pointer receiver
+	mhs2 := Mahasiswa{Nama: "Rudi", Umur: 22}
+	mhs2.UbahNamaBaru("Santi")
+	fmt.Println("Value receiver:", mhs2.Nama) // Tetap Rudi
+
+	mhs2.UbahNama("Santi")
+	fmt.Println("Pointer receiver:", mhs2.Nama) // Output: Santi
 }
