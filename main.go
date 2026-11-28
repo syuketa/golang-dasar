@@ -10,6 +10,7 @@ func main() {
 	bab05Konstanta()
 	bab06Operator()
 	bab07ControlFlow()
+	bab08Function()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -215,4 +216,68 @@ func bab07ControlFlow() {
 	for _, value := range angka {
 		fmt.Println(value)
 	}
+}
+
+
+
+
+
+
+// Bab #8: Function
+func sapa() {
+	fmt.Println("Halo dari fungsi!")
+}
+
+func halo(nama string) {
+	fmt.Println("Halo", nama)
+}
+
+// Penulisan lengkap: func tambah(a int, b int)
+// Penulisan singkat (tipe sama): func tambah(a, b int)
+func tambah(a, b int) {
+	fmt.Println("Hasil:", a+b)
+}
+
+func kali(a, b int) int {
+	return a * b
+}
+
+// Multiple return value
+func hitung(a, b int) (int, int) {
+	return a + b, a * b
+}
+
+// Named return value
+func bagi(a, b int) (hasil int) {
+	hasil = a / b
+	return
+}
+
+func bab08Function() {
+	fmt.Println("\n=== Bab 8: Function ===")
+
+	// Tanpa parameter dan tanpa return
+	sapa()
+
+	// Dengan parameter
+	halo("Golang")
+	tambah(3, 4)
+
+	// Dengan return value
+	hasil := kali(3, 4)
+	fmt.Println(hasil) // Output: 12
+
+	// Multiple return value
+	jumlah, perkalian := hitung(2, 5)
+	fmt.Println("Jumlah:", jumlah)
+	fmt.Println("Perkalian:", perkalian)
+
+	// Named return value
+	fmt.Println("Bagi:", bagi(10, 2))
+
+	// Fungsi sebagai nilai (disimpan dalam variabel)
+	f := func(nama string) {
+		fmt.Println("Hai", nama)
+	}
+	f("Golang")
 }
