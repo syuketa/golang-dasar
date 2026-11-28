@@ -6,6 +6,7 @@ func main() {
 	bab01Pengenalan()
 	bab02StrukturDasar()
 	bab03TipeData()
+	bab04Variabel()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -73,4 +74,33 @@ func bab02StrukturDasar() {
 
 	// Beberapa argumen pada Println dipisah spasi
 	fmt.Println("Belajar", "Golang", "Dasar")
+}
+
+
+
+
+
+var versi = "1.0.0"
+
+// Bab #4: Variabel
+func bab04Variabel() {
+	fmt.Println("\n=== Bab 4: Variabel ===")
+
+	var nama string = "Golang"
+	var umur int = 25
+	var status bool // zero value: false
+	var kota = "Jakarta" // type inference
+	judul := "Belajar Golang"
+	nilai := 90
+	fmt.Println(nama, umur, status, kota, judul, nilai)
+
+	var a, b, c int = 1, 2, 3
+	x, y, z := "A", "B", "C"
+	fmt.Println(a, b, c, x, y, z)
+
+	var jumlah int = 10
+	jumlah = 15
+	fmt.Println("Jumlah:", jumlah)
+
+	fmt.Println("Versi:", versi)
 }
