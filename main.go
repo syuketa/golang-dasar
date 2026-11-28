@@ -9,6 +9,7 @@ func main() {
 	bab04Variabel()
 	bab05Konstanta()
 	bab06Operator()
+	bab07ControlFlow()
 }
 
 // Bab #1: Pengenalan & Instalasi Golang
@@ -163,4 +164,55 @@ func bab06Operator() {
 	fmt.Println("benar && salah =", benar && salah) // false
 	fmt.Println("benar || salah =", benar || salah) // true
 	fmt.Println("!benar =", !benar)                 // false
+}
+
+
+
+
+// Bab #7: Control Flow (if, switch, loop)
+func bab07ControlFlow() {
+	fmt.Println("\n=== Bab 7: Control Flow ===")
+
+	// if, else if, else
+	nilai := 85
+	if nilai >= 90 {
+		fmt.Println("Nilai A")
+	} else if nilai >= 80 {
+		fmt.Println("Nilai B")
+	} else {
+		fmt.Println("Nilai C atau di bawahnya")
+	}
+
+	// switch
+	hari := "Senin"
+	switch hari {
+	case "Senin":
+		fmt.Println("Awal minggu")
+	case "Sabtu", "Minggu":
+		fmt.Println("Weekend!")
+	default:
+		fmt.Println("Hari biasa")
+	}
+
+	// for klasik
+	for i := 0; i < 5; i++ {
+		fmt.Println(i)
+	}
+
+	// for tanpa kondisi (infinite loop) dihentikan dengan break
+	for {
+		fmt.Println("Terus jalan...")
+		break // keluar dari loop
+	}
+
+	// for range pada slice
+	angka := []int{1, 2, 3, 4}
+	for index, value := range angka {
+		fmt.Println(index, value)
+	}
+
+	// abaikan index dengan _
+	for _, value := range angka {
+		fmt.Println(value)
+	}
 }
